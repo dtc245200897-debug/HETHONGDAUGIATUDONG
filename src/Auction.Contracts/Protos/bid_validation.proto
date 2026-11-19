@@ -1,0 +1,31 @@
+syntax = "proto3";
+
+option csharp_namespace = "Auction.Contracts.BidValidation.V1";
+
+package auction.bidvalidation.v1;
+
+import "google/protobuf/timestamp.proto";
+
+service BidValidation {
+  rpc ValidateBid (BidValidationRequest) returns (BidValidationReply);
+}
+
+message BidValidationRequest {
+  string auction_id = 1;
+  string bidder_id = 2;
+  int64 bid_amount_minor_units = 3;
+  int64 current_price_minor_units = 4;
+  int64 starting_price_minor_units = 5;
+  google.protobuf.Timestamp auction_start_time = 6;
+  google.protobuf.Timestamp auction_end_time = 7;
+  string auction_status = 8;
+  bool auction_exists = 9;
+  int64 minimum_increment_minor_units = 10;
+}
+
+message BidValidationReply {
+  bool is_valid = 1;
+  string message = 2;
+  int64 minimum_allowed_bid_minor_units = 3;
+  string error_code = 4;
+}

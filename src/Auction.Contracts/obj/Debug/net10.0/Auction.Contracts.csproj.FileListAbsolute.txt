@@ -1,0 +1,12 @@
+C:\Users\ADMIN\Desktop\HỆ THỐNG ĐẤU GIÁ TRỰC TUYẾN\src\Auction.Contracts\bin\Debug\net10.0\Auction.Contracts.deps.json
+C:\Users\ADMIN\Desktop\HỆ THỐNG ĐẤU GIÁ TRỰC TUYẾN\src\Auction.Contracts\bin\Debug\net10.0\Auction.Contracts.dll
+C:\Users\ADMIN\Desktop\HỆ THỐNG ĐẤU GIÁ TRỰC TUYẾN\src\Auction.Contracts\bin\Debug\net10.0\Auction.Contracts.pdb
+C:\Users\ADMIN\Desktop\HỆ THỐNG ĐẤU GIÁ TRỰC TUYẾN\src\Auction.Contracts\obj\Debug\net10.0\Auction.Contracts.csproj.AssemblyReference.cache
+C:\Users\ADMIN\Desktop\HỆ THỐNG ĐẤU GIÁ TRỰC TUYẾN\src\Auction.Contracts\obj\Debug\net10.0\Auction.Contracts.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\ADMIN\Desktop\HỆ THỐNG ĐẤU GIÁ TRỰC TUYẾN\src\Auction.Contracts\obj\Debug\net10.0\Auction.Contracts.AssemblyInfoInputs.cache
+C:\Users\ADMIN\Desktop\HỆ THỐNG ĐẤU GIÁ TRỰC TUYẾN\src\Auction.Contracts\obj\Debug\net10.0\Auction.Contracts.AssemblyInfo.cs
+C:\Users\ADMIN\Desktop\HỆ THỐNG ĐẤU GIÁ TRỰC TUYẾN\src\Auction.Contracts\obj\Debug\net10.0\Auction.Contracts.csproj.CoreCompileInputs.cache
+C:\Users\ADMIN\Desktop\HỆ THỐNG ĐẤU GIÁ TRỰC TUYẾN\src\Auction.Contracts\obj\Debug\net10.0\Auction.Contracts.dll
+C:\Users\ADMIN\Desktop\HỆ THỐNG ĐẤU GIÁ TRỰC TUYẾN\src\Auction.Contracts\obj\Debug\net10.0\refint\Auction.Contracts.dll
+C:\Users\ADMIN\Desktop\HỆ THỐNG ĐẤU GIÁ TRỰC TUYẾN\src\Auction.Contracts\obj\Debug\net10.0\Auction.Contracts.pdb
+C:\Users\ADMIN\Desktop\HỆ THỐNG ĐẤU GIÁ TRỰC TUYẾN\src\Auction.Contracts\obj\Debug\net10.0\ref\Auction.Contracts.dll

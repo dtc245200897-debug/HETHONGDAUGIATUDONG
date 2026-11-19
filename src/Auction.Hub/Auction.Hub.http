@@ -1,0 +1,6 @@
+@Auction.Hub_HostAddress = http://localhost:5047
+
+GET {{Auction.Hub_HostAddress}}/health
+Accept: application/json
+
+###

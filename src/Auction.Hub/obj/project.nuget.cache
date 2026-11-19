@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "dgSpecHash": "kMIuZe42tm8=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\ADMIN\\Desktop\\HỆ THỐNG ĐẤU GIÁ TRỰC TUYẾN\\src\\Auction.Hub\\Auction.Hub.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\ADMIN\\.nuget\\packages\\google.protobuf\\3.36.2\\google.protobuf.3.36.2.nupkg.sha512",
+    "C:\\Users\\ADMIN\\.nuget\\packages\\grpc.core.api\\2.85.0\\grpc.core.api.2.85.0.nupkg.sha512",
+    "C:\\Users\\ADMIN\\.nuget\\packages\\microsoft.aspnetcore.openapi\\10.0.14\\microsoft.aspnetcore.openapi.10.0.14.nupkg.sha512",
+    "C:\\Users\\ADMIN\\.nuget\\packages\\microsoft.openapi\\2.12.2\\microsoft.openapi.2.12.2.nupkg.sha512",
+    "C:\\Users\\ADMIN\\.nuget\\packages\\rabbitmq.client\\7.2.2\\rabbitmq.client.7.2.2.nupkg.sha512"
+  ],
+  "logs": []
+}
