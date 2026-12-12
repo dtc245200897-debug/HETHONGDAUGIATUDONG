@@ -122,6 +122,8 @@ Endpoints:
 
 API và Hub có endpoint kiểm tra tình trạng tại `/health`. RabbitMQ UI dùng thông tin mặc định `auction` / `auction_dev_password`.
 
+Auction.API dùng allowlist CORS tại `Cors:AllowedOrigins` (Compose khai báo `localhost:5173`, `5100` và `3000`). Thêm origin frontend bằng biến môi trường `Cors__AllowedOrigins__N`; không dùng wildcard cho API triển khai.
+
 Các thông tin đăng nhập mặc định trong Compose chỉ dành cho phát triển cục bộ. Ghi đè chúng bằng `POSTGRES_PASSWORD`, `RABBITMQ_USER` và `RABBITMQ_PASSWORD` trong môi trường trước khi chạy; không dùng các giá trị mặc định ở môi trường triển khai.
 
 ## Auction REST API

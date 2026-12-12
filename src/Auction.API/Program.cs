@@ -26,6 +26,24 @@ builder.Services
                 new ApiErrorResponse(StatusCodes.Status400BadRequest, message));
         };
     });
+builder.Services.AddCors(options =>
+{
+    var allowedOrigins = builder.Configuration
+        .GetSection("Cors:AllowedOrigins")
+        .Get<string[]>() ?? [];
+    options.AddPolicy("AuctionApi", policy =>
+    {
+        if (allowedOrigins.Length == 0)
+        {
+            throw new InvalidOperationException(
+                "Configure at least one Cors:AllowedOrigins value for Auction.API.");
+        }
+
+        policy.WithOrigins(allowedOrigins)
+            .AllowAnyHeader()
+            .AllowAnyMethod();
+    });
+});
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(options =>
     options.SwaggerDoc("v1", new Microsoft.OpenApi.OpenApiInfo
@@ -51,6 +69,7 @@ builder.Services.AddHostedService<OutboxPublisherService>();
 
 var app = builder.Build();
 app.UseMiddleware<ApiExceptionMiddleware>();
+app.UseCors("AuctionApi");
 
 if (app.Environment.IsDevelopment())
 {
