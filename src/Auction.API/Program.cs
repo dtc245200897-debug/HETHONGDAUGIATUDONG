@@ -66,6 +66,7 @@ builder.Services.AddGrpcClient<BidValidation.BidValidationClient>(options =>
 builder.Services.AddScoped<IAuctionRepository, AuctionRepository>();
 builder.Services.AddScoped<IAuctionService, AuctionService>();
 builder.Services.AddHostedService<OutboxPublisherService>();
+builder.Services.AddHostedService<AuctionCloserService>();
 
 var app = builder.Build();
 app.UseMiddleware<ApiExceptionMiddleware>();

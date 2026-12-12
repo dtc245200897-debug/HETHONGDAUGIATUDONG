@@ -44,7 +44,9 @@ public sealed class OutboxPublisherService(
         var dbContext = scope.ServiceProvider.GetRequiredService<AuctionDbContext>();
         var messages = await dbContext.OutboxMessages
             .Where(message => message.ProcessedAt == null)
-            .Where(message => message.EventType == nameof(BidPlacedEvent))
+            .Where(message =>
+                message.EventType == nameof(BidPlacedEvent) ||
+                message.EventType == nameof(AuctionEndedEvent))
             .OrderBy(message => message.CreatedAt)
             .Take(BatchSize)
             .ToListAsync(cancellationToken);
@@ -64,7 +66,9 @@ public sealed class OutboxPublisherService(
         };
         var exchange = configuration["RabbitMq:Exchange"] ?? "auction.events";
         var queue = configuration["RabbitMq:Queue"] ?? "audit.bid-placed";
-        var routingKey = configuration["RabbitMq:RoutingKey"] ?? DefaultRoutingKey;
+        var bidRoutingKey = configuration["RabbitMq:RoutingKey"] ?? DefaultRoutingKey;
+        var auctionEndedRoutingKey =
+            configuration["RabbitMq:AuctionEndedRoutingKey"] ?? "auction.ended";
 
         await using var connection = await factory.CreateConnectionAsync(cancellationToken);
         var channelOptions = new CreateChannelOptions(
@@ -86,11 +90,14 @@ public sealed class OutboxPublisherService(
         await channel.QueueBindAsync(
             queue,
             exchange,
-            routingKey,
+            bidRoutingKey,
             cancellationToken: cancellationToken);
 
         foreach (var message in messages)
         {
+            var routingKey = message.EventType == nameof(AuctionEndedEvent)
+                ? auctionEndedRoutingKey
+                : bidRoutingKey;
             var properties = new BasicProperties
             {
                 ContentType = "application/json",

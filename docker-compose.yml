@@ -62,6 +62,7 @@ services:
       RabbitMq__Exchange: auction.events
       RabbitMq__Queue: audit.bid-placed
       RabbitMq__RoutingKey: auction.bid.placed
+      RabbitMq__AuctionEndedRoutingKey: auction.ended
       RabbitMq__RetryExchange: auction.audit.retry
       RabbitMq__RetryQueue: audit.bid-placed.retry
       RabbitMq__RetryRoutingKey: audit.bid-placed.retry

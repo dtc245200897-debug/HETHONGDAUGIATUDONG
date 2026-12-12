@@ -250,7 +250,7 @@ Khi bid hợp lệ được xử lý, client trong group nhận:
 
 - `ReceiveNewBid`: `auctionId`, `bidId`, `bidderId`, `bidderName`, `amount`, `currentPrice`, `createdAt`.
 - `AuctionUpdated`: `auctionId`, `currentPrice`, `updatedAt`.
-- `AuctionEnded`: handler được nối với event RabbitMQ `AuctionEndedEvent` (routing key `auction.ended`), gồm `auctionId`, `winnerId`, `endedAt`. Hệ thống hiện chưa có luồng nghiệp vụ phát sự kiện kết thúc phiên; publisher/luồng đóng phiên sẽ cần gửi event contract này để kích hoạt thông báo.
+- `AuctionEnded`: handler được nối với event RabbitMQ `AuctionEndedEvent` (routing key `auction.ended`), gồm `auctionId`, `winnerId`, `endedAt`. `AuctionCloserService` quét các phiên hết hạn, đóng phiên, xác định người dẫn đầu và ghi event qua transactional outbox để Hub phát realtime.
 
 ### Kiểm thử bằng hai cửa sổ trình duyệt
 
@@ -330,4 +330,4 @@ docker compose build auction-web
 
 ## Phạm vi hiện tại
 
-Database schema, migration, dữ liệu phát triển, REST endpoint phiên đấu giá/đặt giá, gRPC validation, transactional outbox, RabbitMQ audit consumer, SignalR broadcast giá đấu và frontend web đã được thiết lập. `AuctionEnded` được hỗ trợ ở phía Hub; luồng nghiệp vụ kết thúc phiên và phát event vẫn cần được bổ sung. API đăng nhập/đăng ký, quản lý Users/Products và phân quyền admin chưa được triển khai.
+Database schema, migration, dữ liệu phát triển, REST endpoint phiên đấu giá/đặt giá, gRPC validation, transactional outbox, RabbitMQ audit consumer, worker đóng phiên và phát `AuctionEnded`, SignalR broadcast giá/phiên kết thúc và frontend web đã được thiết lập. API đăng nhập/đăng ký, quản lý Users/Products và phân quyền admin chưa được triển khai.
