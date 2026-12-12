@@ -4,3 +4,13 @@ GET {{Auction.API_HostAddress}}/health
 Accept: application/json
 
 ###
+
+POST {{Auction.API_HostAddress}}/graphql
+Content-Type: application/json
+
+{
+  "query": "query SubmissionDetail($id: ID!) { submission(id: $id) { id title status score feedback submittedAt student { name email } assignment { title dueAt course { code name } } attachments { fileName mimeType sizeBytes } } }",
+  "variables": {
+    "id": "sub-001"
+  }
+}

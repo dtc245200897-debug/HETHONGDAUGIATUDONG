@@ -126,6 +126,66 @@ Auction.API dùng allowlist CORS tại `Cors:AllowedOrigins` (Compose khai báo 
 
 Các thông tin đăng nhập mặc định trong Compose chỉ dành cho phát triển cục bộ. Ghi đè chúng bằng `POSTGRES_PASSWORD`, `RABBITMQ_USER` và `RABBITMQ_PASSWORD` trong môi trường trước khi chạy; không dùng các giá trị mặc định ở môi trường triển khai.
 
+## EduSubmit GraphQL tối giản
+
+Auction.API cung cấp endpoint `POST /graphql` cho màn hình chi tiết bài nộp trong mini system EduSubmit. Dữ liệu demo in-memory thuộc submission `sub-001`; GraphQL Playground/BananaCakePop chạy tại `http://localhost:5100/graphql` khi dùng Compose hoặc `http://localhost:5180/graphql` khi chạy API local.
+
+Lược đồ màn hình gồm `Submission`, `Student`, `Assignment`, `Course` và `Attachment`:
+
+```graphql
+type Query {
+  submission(id: ID!): Submission
+}
+
+type Submission {
+  id: ID!
+  title: String!
+  status: String!
+  score: Decimal
+  feedback: String
+  submittedAt: DateTime!
+  student: Student!
+  assignment: Assignment!
+  attachments: [Attachment!]!
+}
+```
+
+Truy vấn đầy đủ:
+
+```graphql
+query SubmissionDetail($id: ID!) {
+  submission(id: $id) {
+    id
+    title
+    status
+    score
+    feedback
+    submittedAt
+    student { name email }
+    assignment {
+      title
+      dueAt
+      course { code name }
+    }
+    attachments { fileName mimeType sizeBytes }
+  }
+}
+```
+
+Truy vấn chỉ lấy các trường cần cho tiêu đề màn hình:
+
+```graphql
+query SubmissionHeader($id: ID!) {
+  submission(id: $id) {
+    title
+    status
+    score
+  }
+}
+```
+
+Gửi biến `"id": "sub-001"` cùng truy vấn bằng JSON. Hai truy vấn cho thấy GraphQL chỉ trả các trường được yêu cầu; truy vấn header không trả sinh viên, bài tập, phản hồi hoặc tệp đính kèm.
+
 ## Auction REST API
 
 Swagger UI: `http://localhost:5100/swagger` khi chạy bằng Compose, hoặc `http://localhost:5180/swagger` khi chạy API cục bộ. JSON OpenAPI cũng được cung cấp tại `/swagger/v1/swagger.json`.

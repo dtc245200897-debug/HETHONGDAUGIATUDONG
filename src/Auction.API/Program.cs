@@ -1,11 +1,13 @@
 using Auction.Contracts.BidValidation.V1;
 using Auction.API.Data;
 using Auction.API.Dtos;
+using Auction.API.GraphQL;
 using Auction.API.Messaging;
 using Auction.API.Middleware;
 using Auction.API.Repositories;
 using Auction.API.Services;
 using Auction.Infrastructure.Persistence;
+using HotChocolate;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Mvc;
 
@@ -67,6 +69,9 @@ builder.Services.AddScoped<IAuctionRepository, AuctionRepository>();
 builder.Services.AddScoped<IAuctionService, AuctionService>();
 builder.Services.AddHostedService<OutboxPublisherService>();
 builder.Services.AddHostedService<AuctionCloserService>();
+builder.Services
+    .AddGraphQLServer()
+    .AddQueryType<EduSubmitQuery>();
 
 var app = builder.Build();
 app.UseMiddleware<ApiExceptionMiddleware>();
@@ -88,5 +93,6 @@ if (app.Environment.IsDevelopment())
 }
 
 app.MapControllers();
+app.MapGraphQL("/graphql");
 
 app.Run();
