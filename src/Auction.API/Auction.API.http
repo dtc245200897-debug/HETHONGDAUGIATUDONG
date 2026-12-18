@@ -14,3 +14,13 @@ Content-Type: application/json
     "id": "sub-001"
   }
 }
+
+###
+
+GET {{Auction.API_HostAddress}}/api/submissions/sub-001
+Accept: application/json
+
+###
+
+GET {{Auction.API_HostAddress}}/api/submissions/not-found
+Accept: application/json

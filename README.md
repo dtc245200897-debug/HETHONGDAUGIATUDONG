@@ -186,6 +186,30 @@ query SubmissionHeader($id: ID!) {
 
 Gửi biến `"id": "sub-001"` cùng truy vấn bằng JSON. Hai truy vấn cho thấy GraphQL chỉ trả các trường được yêu cầu; truy vấn header không trả sinh viên, bài tập, phản hồi hoặc tệp đính kèm.
 
+## EduSubmit REST -> gRPC
+
+`Auction.API` cung cấp REST bên ngoài để quan sát luồng dữ liệu mini system EduSubmit đi qua gRPC nội bộ:
+
+```text
+REST /api/submissions/{id}
+  -> EduSubmit.EduSubmitClient trong Auction.API
+  -> RPC GetSubmission
+  -> EduSubmitGrpcService trong BidValidation.Service
+  -> SubmissionReply
+  -> JSON REST response
+```
+
+Contract gRPC được khai báo tại `src/Auction.Contracts/Protos/edu_submit.proto`. Trong Docker Compose, REST API chạy trong container `auction-api`, còn gRPC EduSubmit và BidValidation chạy trong container `bidvalidation`; API gọi gRPC qua `Services__EduSubmit__Address=http://bidvalidation:8080`.
+
+Ví dụ:
+
+```powershell
+Invoke-RestMethod http://localhost:5100/api/submissions/sub-001 | ConvertTo-Json -Depth 8
+Invoke-RestMethod http://localhost:5100/api/submissions/not-found
+```
+
+`sub-001` trả dữ liệu submission, sinh viên, bài tập, khóa học và tệp đính kèm. ID không tồn tại trả `404`; khi BidValidation container dừng hoặc gRPC timeout, REST API trả `503` sau timeout cấu hình.
+
 ## Auction REST API
 
 Swagger UI: `http://localhost:5100/swagger` khi chạy bằng Compose, hoặc `http://localhost:5180/swagger` khi chạy API cục bộ. JSON OpenAPI cũng được cung cấp tại `/swagger/v1/swagger.json`.

@@ -8,6 +8,7 @@
 
   <ItemGroup>
     <Protobuf Include="Protos\bid_validation.proto" GrpcServices="Both" />
+    <Protobuf Include="Protos\edu_submit.proto" GrpcServices="Both" />
   </ItemGroup>
 
   <ItemGroup>

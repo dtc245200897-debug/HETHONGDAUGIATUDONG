@@ -15,5 +15,6 @@ builder.Services.AddGrpc();
 var app = builder.Build();
 
 app.MapGrpcService<BidValidationGrpcService>();
+app.MapGrpcService<EduSubmitGrpcService>();
 
 app.Run();

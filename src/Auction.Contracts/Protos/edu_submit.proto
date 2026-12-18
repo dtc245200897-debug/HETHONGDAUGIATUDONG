@@ -1,0 +1,54 @@
+syntax = "proto3";
+
+option csharp_namespace = "Auction.Contracts.EduSubmit.V1";
+
+package auction.edusubmit.v1;
+
+import "google/protobuf/timestamp.proto";
+
+service EduSubmit {
+  rpc GetSubmission (GetSubmissionRequest) returns (SubmissionReply);
+}
+
+message GetSubmissionRequest {
+  string submission_id = 1;
+}
+
+message SubmissionReply {
+  string id = 1;
+  string title = 2;
+  string status = 3;
+  double score = 4;
+  string feedback = 5;
+  google.protobuf.Timestamp submitted_at = 6;
+  StudentReply student = 7;
+  AssignmentReply assignment = 8;
+  repeated AttachmentReply attachments = 9;
+}
+
+message StudentReply {
+  string id = 1;
+  string name = 2;
+  string email = 3;
+}
+
+message AssignmentReply {
+  string id = 1;
+  string title = 2;
+  google.protobuf.Timestamp due_at = 3;
+  CourseReply course = 4;
+}
+
+message CourseReply {
+  string id = 1;
+  string name = 2;
+  string code = 3;
+}
+
+message AttachmentReply {
+  string id = 1;
+  string file_name = 2;
+  string file_url = 3;
+  string mime_type = 4;
+  int64 size_bytes = 5;
+}

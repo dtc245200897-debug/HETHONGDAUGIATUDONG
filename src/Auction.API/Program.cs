@@ -6,6 +6,7 @@ using Auction.API.Messaging;
 using Auction.API.Middleware;
 using Auction.API.Repositories;
 using Auction.API.Services;
+using Auction.Contracts.EduSubmit.V1;
 using Auction.Infrastructure.Persistence;
 using HotChocolate;
 using Microsoft.EntityFrameworkCore;
@@ -63,6 +64,14 @@ builder.Services.AddGrpcClient<BidValidation.BidValidationClient>(options =>
     var address = builder.Configuration["Services:BidValidation:Address"]
         ?? throw new InvalidOperationException(
             "Configuration value 'Services:BidValidation:Address' is required.");
+    options.Address = new Uri(address);
+});
+builder.Services.AddGrpcClient<EduSubmit.EduSubmitClient>(options =>
+{
+    var address = builder.Configuration["Services:EduSubmit:Address"]
+        ?? builder.Configuration["Services:BidValidation:Address"]
+        ?? throw new InvalidOperationException(
+            "Configuration value 'Services:EduSubmit:Address' is required.");
     options.Address = new Uri(address);
 });
 builder.Services.AddScoped<IAuctionRepository, AuctionRepository>();
